@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="becda_warmup_view_form" model="ir.ui.view">
+        <field name="name">becda.warmup.form</field>
+        <field name="model">becda.warmup</field>
+        <field name="arch" type="xml">
+            <form string="Becda warm-up">
+                <p>Teach Becda from your approved vendor bills. The lines are sent in groups of 1000 in the background;
+                   you can close this window and keep working. Progress is shown on the job.</p>
+                <group>
+                    <field name="months"/>
+                    <field name="line_count"/>
+                </group>
+                <footer>
+                    <button name="action_start" type="object" string="Start warm-up" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_becda_warmup" model="ir.actions.act_window">
+        <field name="name">Becda warm-up</field>
+        <field name="res_model">becda.warmup</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_becda" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.becda</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="Becda" name="becda_odoo" groups="base.group_system">
+                    <block title="Connection (this company)">
+                        <setting string="Becda suggestions" help="Turn the account code suggestions on or off for this company.">
+                            <field name="becda_enabled"/>
+                        </setting>
+                        <setting string="Account" help="Your tenant ID and API key come from your Becda portal. The key is visible to administrators only.">
+                            <div class="content-group">
+                                <div class="row mt8"><label class="col-lg-3 o_light_label" for="becda_base_url"/><field name="becda_base_url" placeholder="https://api.becda.com"/></div>
+                                <div class="row mt8"><label class="col-lg-3 o_light_label" for="becda_tenant"/><field name="becda_tenant"/></div>
+                                <div class="row mt8"><label class="col-lg-3 o_light_label" for="becda_api_key"/><field name="becda_api_key" password="True"/></div>
+                                <div class="row mt8"><label class="col-lg-3 o_light_label" for="becda_timeout"/><field name="becda_timeout"/></div>
+                                <div class="mt8">
+                                    <button name="action_becda_test" type="object" string="Test connection" class="btn-link"/>
+                                    <button name="action_becda_warmup" type="object" string="Warm-up from approved bills" class="btn-link"/>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting string="Suggest on line creation" help="Ask Becda as soon as a vendor bill line is created. The Becda suggest button always works.">
+                            <field name="becda_suggest_on_create"/>
+                        </setting>
+                    </block>
+                    <block title="What is sent to Becda">
+                        <setting string="Vendor tax number" help="Only ids and numbers are sent, never names or descriptions.">
+                            <field name="becda_send_vat"/>
+                            <div class="mt8"><field name="becda_hash_vat"/> <label for="becda_hash_vat"/></div>
+                            <div class="row mt8"><label class="col-lg-3 o_light_label" for="becda_salt"/><field name="becda_salt" password="True"/></div>
+                            <div class="text-muted">Keep the salt unchanged once you start teaching; a new salt makes old vendors unrecognisable.</div>
+                        </setting>
+                        <setting string="Line details">
+                            <div><field name="becda_send_product"/> <label for="becda_send_product"/></div>
+                            <div><field name="becda_send_category"/> <label for="becda_send_category"/></div>
+                            <div><field name="becda_send_uom"/> <label for="becda_send_uom"/></div>
+                            <div><field name="becda_send_taxes"/> <label for="becda_send_taxes"/></div>
+                            <div><field name="becda_send_analytic"/> <label for="becda_send_analytic"/></div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

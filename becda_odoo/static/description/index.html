@@ -1,0 +1,109 @@
+<section style="font-family: Arial, Helvetica, sans-serif; color: #0E1116; background: #F6F5F1; padding: 32px 24px;">
+  <div style="max-width: 900px; margin: 0 auto;">
+
+    <h1 style="font-size: 32px; margin: 0 0 8px 0;">Becda: vendor bill account suggestions</h1>
+    <p style="font-size: 18px; margin: 0 0 24px 0; color: #374151;">
+      Becda suggests the account for each vendor bill line, learns from the bills your accountants post,
+      and asks a person when it is not sure. For Odoo 17 and 18.
+    </p>
+
+    <div style="border-left: 6px solid #059669; background: #ffffff; padding: 12px 16px; margin: 0 0 24px 0;">
+      <b>Becda account required.</b> The add-on talks to the Becda decision service. You need a Becda account and an
+      API key. A free 14-day Sandbox is available at <a href="https://becda.com" style="color: #047857;">becda.com</a>.
+    </div>
+
+    <h2 style="font-size: 24px; margin: 32px 0 12px 0;">What it does</h2>
+    <ul style="font-size: 16px; line-height: 1.6; padding-left: 20px;">
+      <li><b>Suggests the account.</b> When a vendor bill line is created, or when you press <i>Becda suggest</i> on the bill,
+        Becda proposes an account code. If it is sure, the account is filled in and the line shows an
+        <span style="background: #059669; color: #ffffff; padding: 1px 8px; border-radius: 10px; font-size: 13px;">Auto-approved</span> badge.</li>
+      <li><b>Asks when unsure.</b> Otherwise you see the suggested code and a short reason as a hint
+        <span style="background: #D97706; color: #ffffff; padding: 1px 8px; border-radius: 10px; font-size: 13px;">Suggestion</span>
+        and you choose the account yourself.</li>
+      <li><b>Learns from posted bills.</b> When you post a bill, the final account of each line is taught to Becda in the background.</li>
+      <li><b>Undo.</b> If you reset a posted bill to draft or cancel it, what was taught for that bill is rolled back.</li>
+      <li><b>Warm-up wizard.</b> Teach Becda from your approved bills of the last months, in the background, with a progress bar.</li>
+      <li><b>Feedback box.</b> Send a bug report or a note about suggestion quality from inside Odoo.</li>
+    </ul>
+
+    <div style="margin: 24px 0;">
+      <img src="bill_auto.png" alt="Vendor bill with auto-approved lines" style="max-width: 100%; border: 1px solid #d1d5db;"/>
+      <p style="font-size: 14px; color: #4b5563; margin: 6px 0 0 0;">A vendor bill: lines with the Auto-approved badge already have their account.</p>
+    </div>
+    <div style="margin: 24px 0;">
+      <img src="bill_hint.png" alt="Vendor bill with a suggestion hint" style="max-width: 100%; border: 1px solid #d1d5db;"/>
+      <p style="font-size: 14px; color: #4b5563; margin: 6px 0 0 0;">When Becda is not sure, the line shows a hint and you decide.</p>
+    </div>
+
+    <h2 style="font-size: 24px; margin: 32px 0 12px 0;">Privacy: what is sent</h2>
+    <ul style="font-size: 16px; line-height: 1.6; padding-left: 20px;">
+      <li>Only ids and numbers: the vendor tax number, product, product category, unit of measure, taxes and analytic account ids.
+        Each of these can be switched off in the settings.</li>
+      <li>Names, descriptions and invoice text are never sent.</li>
+      <li>The vendor tax number can be sent as a salted hash, so Becda never sees the number itself.</li>
+      <li>The API key and the salt are stored per company and are visible to administrators only.</li>
+    </ul>
+    <p style="font-size: 16px;">
+      <a href="https://becda.com/gizlilik" style="color: #047857;">Privacy notice</a> ·
+      <a href="https://becda.com/guvenlik" style="color: #047857;">Security</a>
+    </p>
+
+    <h2 style="font-size: 24px; margin: 32px 0 12px 0;">Odoo keeps working if Becda does not</h2>
+    <p style="font-size: 16px; line-height: 1.6;">
+      Every call has a timeout. If Becda cannot be reached, you simply get no suggestion. Posting and resetting to draft are never blocked.
+      Teaching that failed is retried later in the background.
+    </p>
+
+    <h2 style="font-size: 24px; margin: 32px 0 12px 0;">Setup</h2>
+    <ol style="font-size: 16px; line-height: 1.8; padding-left: 20px;">
+      <li>Install the app. No other app is needed besides Accounting.</li>
+      <li>Open <i>Settings &gt; Becda</i> (administrators only).</li>
+      <li>Enter the Becda tenant ID and your API key, then press <i>Test connection</i>.</li>
+      <li>Choose which details are sent, and set a salt if you hash the vendor tax number. Do not change the salt after you start teaching.</li>
+      <li>Optional: press <i>Warm-up from approved bills</i> to teach Becda your past bills.</li>
+    </ol>
+    <div style="margin: 24px 0;">
+      <img src="settings.png" alt="Becda settings page" style="max-width: 100%; border: 1px solid #d1d5db;"/>
+      <p style="font-size: 14px; color: #4b5563; margin: 6px 0 0 0;">Settings: connection, test button and what is sent.</p>
+    </div>
+    <div style="margin: 24px 0;">
+      <img src="warmup.png" alt="Warm-up wizard" style="max-width: 100%; border: 1px solid #d1d5db;"/>
+      <p style="font-size: 14px; color: #4b5563; margin: 6px 0 0 0;">The warm-up wizard.</p>
+    </div>
+
+    <h2 style="font-size: 24px; margin: 32px 0 12px 0;">Requirements</h2>
+    <ul style="font-size: 16px; line-height: 1.6; padding-left: 20px;">
+      <li>Odoo 17 or 18 with Accounting (<code>account</code>).</li>
+      <li>A Becda account and API key (free 14-day Sandbox at <a href="https://becda.com" style="color: #047857;">becda.com</a>).</li>
+      <li>Outgoing HTTPS from the Odoo server to the Becda service.</li>
+    </ul>
+    <p style="font-size: 16px; line-height: 1.6;">
+      How well suggestions work depends on your own bills. Measured results are published at
+      <a href="https://becda.com/olcum" style="color: #047857;">becda.com/olcum</a>.
+    </p>
+
+    <h2 style="font-size: 24px; margin: 32px 0 12px 0;">Support</h2>
+    <p style="font-size: 16px;">
+      <a href="mailto:support@becda.com" style="color: #047857;">support@becda.com</a> ·
+      <a href="https://becda.com" style="color: #047857;">becda.com</a>.
+      License: LGPL-3.
+    </p>
+
+    <hr style="border: 0; border-top: 1px solid #d1d5db; margin: 32px 0;"/>
+
+    <h2 style="font-size: 24px; margin: 0 0 12px 0;">Türkçe özet</h2>
+    <p style="font-size: 16px; line-height: 1.6;">
+      Becda, satıcı faturası satırları için hesap kodu önerir. Emin olduğunda hesabı kendisi doldurur ve satırda
+      "Auto-approved" rozeti görünür; emin değilse kodu ve gerekçesini ipucu olarak gösterir, kararı siz verirsiniz.
+      Onayladığınız faturalardan arka planda öğrenir; faturayı taslağa çekerseniz öğretilen geri alınır.
+      Yalnızca kimlikler ve sayılar gönderilir; ad, açıklama ve fatura metni gönderilmez. VKN isteğe bağlı olarak tuzlu özet
+      biçiminde gönderilebilir. Becda'ya ulaşılamazsa Odoo her zamanki gibi çalışır.
+    </p>
+    <p style="font-size: 16px; line-height: 1.6;">
+      Kurulum: <i>Ayarlar &gt; Becda</i> bölümüne kiracı kimliğini ve API anahtarını girin, <i>Bağlantıyı sına</i> düğmesine basın.
+      Becda hesabı gerekir; becda.com adresinden ücretsiz 14 günlük Sandbox alabilirsiniz.
+      Destek: <a href="mailto:support@becda.com" style="color: #047857;">support@becda.com</a> ·
+      <a href="https://becda.com/gizlilik" style="color: #047857;">Gizlilik</a>.
+    </p>
+  </div>
+</section>
