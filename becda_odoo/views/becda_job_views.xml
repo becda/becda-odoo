@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="becda_job_view_form" model="ir.ui.view">
+        <field name="name">becda.job.form</field>
+        <field name="model">becda.job</field>
+        <field name="arch" type="xml">
+            <form string="Becda job" create="0" edit="0">
+                <header><field name="state" widget="statusbar" statusbar_visible="pending,running,done"/></header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="job_type"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="item_id"/>
+                            <field name="attempts"/>
+                            <field name="next_try"/>
+                            <field name="message"/>
+                        </group>
+                        <group invisible="job_type != 'warmup'">
+                            <field name="months"/>
+                            <field name="progress_total"/>
+                            <field name="progress_done"/>
+                            <field name="progress_failed"/>
+                            <field name="progress" widget="progressbar"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- 17 de liste etiketi <tree>, 18 de <list>: tek dosyada, kurulum sırasındaki sürüme göre kurulur. -->
+    <record id="becda_job_view_list" model="ir.ui.view">
+        <field name="name">becda.job.list</field>
+        <field name="model">becda.job</field>
+        <field name="arch" eval="'''&lt;%(t)s string=&quot;Becda jobs&quot; create=&quot;0&quot; edit=&quot;0&quot; decoration-danger=&quot;state == 'failed'&quot; decoration-muted=&quot;state in ('done', 'cancelled')&quot;&gt;&lt;field name=&quot;create_date&quot;/&gt;&lt;field name=&quot;job_type&quot;/&gt;&lt;field name=&quot;item_id&quot;/&gt;&lt;field name=&quot;state&quot;/&gt;&lt;field name=&quot;attempts&quot;/&gt;&lt;field name=&quot;message&quot;/&gt;&lt;field name=&quot;progress&quot; widget=&quot;progressbar&quot; invisible=&quot;job_type != 'warmup'&quot;/&gt;&lt;/%(t)s&gt;''' % {'t': 'tree' if version == '17.0' else 'list'}"/>
+    </record>
+
+    <record id="action_becda_job" model="ir.actions.act_window">
+        <field name="name">Becda jobs</field>
+        <field name="res_model">becda.job</field>
+        <field name="view_mode" eval="'tree,form' if version == '17.0' else 'list,form'"/>
+    </record>
+</odoo>

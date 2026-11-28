@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tek kod tabanı: 17 de satır listesi <tree>, 18 de <list>; xpath ikisini de yakalar. -->
+    <record id="view_move_form_becda" model="ir.ui.view">
+        <field name="name">account.move.form.becda</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='state']" position="before">
+                <button name="action_becda_suggest" type="object" string="Becda suggest"
+                        invisible="move_type != 'in_invoice' or state != 'draft'"
+                        help="Ask Becda for the account code of every line of this bill."/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/*[self::tree or self::list]/field[@name='account_id']" position="after">
+                <field name="becda_state" widget="badge" optional="show" readonly="1"
+                       decoration-success="becda_state == 'auto'" decoration-info="becda_state == 'hint'"
+                       column_invisible="parent.move_type != 'in_invoice'"/>
+                <field name="becda_code" optional="show" readonly="1" column_invisible="parent.move_type != 'in_invoice'"/>
+                <field name="becda_reason" optional="show" readonly="1" column_invisible="parent.move_type != 'in_invoice'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

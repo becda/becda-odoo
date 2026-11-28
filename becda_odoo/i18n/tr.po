@@ -1,0 +1,617 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* becda_odoo
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Language-Team: \n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_res_config_settings__becda_api_key
+msgid "API key"
+msgstr "API anahtarı"
+
+#. module: becda_odoo
+#: model_terms:ir.ui.view,arch_db:becda_odoo.res_config_settings_view_form_becda
+msgid "Account"
+msgstr "Hesap"
+
+#. module: becda_odoo
+#: model:ir.model.fields,help:becda_odoo.field_account_move_line__becda_taught_code
+msgid "Account code last taught to Becda for this line."
+msgstr "Bu satır için Becda'ya en son öğretilen hesap kodu."
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_res_config_settings__becda_send_analytic
+msgid "Analytic account"
+msgstr "Analitik hesap"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_warmup__line_count
+msgid "Approved bill lines in range"
+msgstr "Aralıktaki onaylı fatura satırları"
+
+#. module: becda_odoo
+#: model_terms:ir.ui.view,arch_db:becda_odoo.res_config_settings_view_form_becda
+msgid "Ask Becda as soon as a vendor bill line is created. The Becda suggest button always works."
+msgstr "Tedarikçi faturası satırı oluşturulur oluşturulmaz Becda'ya sorulur. \"Becda öner\" düğmesi her zaman çalışır."
+
+#. module: becda_odoo
+#: model_terms:ir.ui.view,arch_db:becda_odoo.view_move_form_becda
+msgid "Ask Becda for the account code of every line of this bill."
+msgstr "Bu faturanın her satırının hesap kodunu Becda'ya sor."
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_job__attempts
+msgid "Attempts"
+msgstr "Deneme sayısı"
+
+#. module: becda_odoo
+#: model:ir.model.fields.selection,name:becda_odoo.selection__account_move_line__becda_state__auto
+msgid "Auto-approved"
+msgstr "Otomatik onaylı"
+
+#. module: becda_odoo
+#: model:ir.ui.menu,name:becda_odoo.menu_becda_jobs
+msgid "Background jobs"
+msgstr "Arka plan işleri"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_account_move_line__becda_state
+#: model:ir.ui.menu,name:becda_odoo.menu_becda_root
+#: model_terms:ir.ui.view,arch_db:becda_odoo.res_config_settings_view_form_becda
+msgid "Becda"
+msgstr "Becda"
+
+#. module: becda_odoo
+#: model:ir.model,name:becda_odoo.model_becda_api
+msgid "Becda API client"
+msgstr "Becda API istemcisi"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_account_move_line__becda_taught_code
+msgid "Becda Taught Code"
+msgstr "Becda'ya öğretilen kod"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_res_config_settings__becda_base_url
+msgid "Becda address"
+msgstr "Becda adresi"
+
+#. module: becda_odoo
+#: model:ir.model,name:becda_odoo.model_becda_job
+msgid "Becda background job"
+msgstr "Becda arka plan işi"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_account_move_line__becda_code
+msgid "Becda code"
+msgstr "Becda kodu"
+
+#. module: becda_odoo
+#. odoo-python
+#: code:addons/becda_odoo/models/account_move.py:0
+#, python-format
+msgid "Becda could not be reached. You can keep working; no suggestion was made."
+msgstr "Becda'ya ulaşılamadı. Çalışmaya devam edebilirsiniz; öneri yapılmadı."
+
+#. module: becda_odoo
+#: model:ir.actions.act_window,name:becda_odoo.action_becda_feedback
+#: model:ir.model,name:becda_odoo.model_becda_feedback
+#: model_terms:ir.ui.view,arch_db:becda_odoo.becda_feedback_view_form
+msgid "Becda feedback"
+msgstr "Becda geri bildirimi"
+
+#. module: becda_odoo
+#: model_terms:ir.ui.view,arch_db:becda_odoo.becda_job_view_form
+msgid "Becda job"
+msgstr "Becda işi"
+
+#. module: becda_odoo
+#: model:ir.actions.act_window,name:becda_odoo.action_becda_job
+#: model_terms:ir.ui.view,arch_db:becda_odoo.becda_job_view_list
+msgid "Becda jobs"
+msgstr "Becda işleri"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_account_move_line__becda_reason
+msgid "Becda reason"
+msgstr "Becda gerekçesi"
+
+#. module: becda_odoo
+#: model_terms:ir.ui.view,arch_db:becda_odoo.view_move_form_becda
+msgid "Becda suggest"
+msgstr "Becda öner"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_res_config_settings__becda_enabled
+#: model_terms:ir.ui.view,arch_db:becda_odoo.res_config_settings_view_form_becda
+msgid "Becda suggestions"
+msgstr "Becda önerileri"
+
+#. module: becda_odoo
+#. odoo-python
+#: code:addons/becda_odoo/models/account_move.py:0
+#, python-format
+msgid "Becda suggests account codes for draft vendor bills only."
+msgstr "Becda yalnız taslak tedarikçi faturaları için hesap kodu önerir."
+
+#. module: becda_odoo
+#: model:ir.actions.act_window,name:becda_odoo.action_becda_warmup
+#: model_terms:ir.ui.view,arch_db:becda_odoo.becda_warmup_view_form
+msgid "Becda warm-up"
+msgstr "Becda ısınma"
+
+#. module: becda_odoo
+#: model:ir.model,name:becda_odoo.model_becda_warmup
+msgid "Becda warm-up wizard"
+msgstr "Becda ısınma sihirbazı"
+
+#. module: becda_odoo
+#. odoo-python
+#: code:addons/becda_odoo/models/account_move.py:0
+#, python-format
+msgid "Becda: %(auto)s filled, %(hint)s suggested."
+msgstr "Becda: %(auto)s satır dolduruldu, %(hint)s satır için öneri var."
+
+#. module: becda_odoo
+#: model:ir.actions.server,name:becda_odoo.cron_isle_ir_actions_server
+msgid "Becda: process background jobs"
+msgstr "Becda: arka plan işlerini çalıştır"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_feedback__line_id
+msgid "Bill line (optional)"
+msgstr "Fatura satırı (isteğe bağlı)"
+
+#. module: becda_odoo
+#: model:ir.model.fields.selection,name:becda_odoo.selection__becda_feedback__kind__bug
+msgid "Bug report"
+msgstr "Hata bildirimi"
+
+#. module: becda_odoo
+#: model_terms:ir.ui.view,arch_db:becda_odoo.becda_feedback_view_form
+#: model_terms:ir.ui.view,arch_db:becda_odoo.becda_warmup_view_form
+msgid "Cancel"
+msgstr "Vazgeç"
+
+#. module: becda_odoo
+#: model:ir.model.fields.selection,name:becda_odoo.selection__becda_job__state__cancelled
+msgid "Cancelled"
+msgstr "İptal edildi"
+
+#. module: becda_odoo
+#. odoo-python
+#: code:addons/becda_odoo/models/becda_job.py:0
+#, python-format
+msgid "Cancelled before it was sent."
+msgstr "Gönderilmeden önce iptal edildi."
+
+#. module: becda_odoo
+#. odoo-python
+#: code:addons/becda_odoo/wizard/becda_warmup.py:0
+#, python-format
+msgid "Choose between 1 and 120 months."
+msgstr "1 ile 120 arasında bir ay sayısı seçin."
+
+#. module: becda_odoo
+#. odoo-python
+#: code:addons/becda_odoo/models/account_move_line.py:0
+#, python-format
+msgid "Code %(code)s is not in this company's chart of accounts. %(why)s"
+msgstr "Bu şirketin hesap planında %(code)s kodu yok. %(why)s"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_job__company_id
+msgid "Company"
+msgstr "Şirket"
+
+#. module: becda_odoo
+#: model:ir.model,name:becda_odoo.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma ayarları"
+
+#. module: becda_odoo
+#. odoo-python
+#: code:addons/becda_odoo/models/res_config_settings.py:0
+#, python-format
+msgid "Connected to tenant %s."
+msgstr "%s kiracısına bağlanıldı."
+
+#. module: becda_odoo
+#. odoo-python
+#: code:addons/becda_odoo/models/res_config_settings.py:0
+#, python-format
+msgid "Connected. This key is read-only: suggestions work, but learning is rejected."
+msgstr "Bağlandı. Bu anahtar salt okunur: öneriler çalışır, ancak öğretme reddedilir."
+
+#. module: becda_odoo
+#: model_terms:ir.ui.view,arch_db:becda_odoo.res_config_settings_view_form_becda
+msgid "Connection (this company)"
+msgstr "Bağlantı (bu şirket)"
+
+#. module: becda_odoo
+#. odoo-python
+#: code:addons/becda_odoo/models/res_config_settings.py:0
+#, python-format
+msgid "Connection failed: %s"
+msgstr "Bağlantı kurulamadı: %s"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_feedback__create_uid
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_job__create_uid
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_warmup__create_uid
+msgid "Created by"
+msgstr "Oluşturan"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_feedback__create_date
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_job__create_date
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_warmup__create_date
+msgid "Created on"
+msgstr "Oluşturulma tarihi"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_job__cursor
+msgid "Cursor"
+msgstr "İmleç"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_feedback__display_name
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_job__display_name
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_warmup__display_name
+msgid "Display Name"
+msgstr "Görünen ad"
+
+#. module: becda_odoo
+#: model_terms:ir.ui.view,arch_db:becda_odoo.becda_feedback_view_form
+msgid "Do not write invoice content. Tax numbers, IBAN, card numbers and e-mail addresses are masked automatically."
+msgstr "Fatura içeriğini yazmayın. Vergi numaraları, IBAN, kart numaraları ve e-posta adresleri otomatik olarak maskelenir."
+
+#. module: becda_odoo
+#: model:ir.model.fields.selection,name:becda_odoo.selection__becda_job__state__done
+msgid "Done"
+msgstr "Bitti"
+
+#. module: becda_odoo
+#: model:ir.model.fields.selection,name:becda_odoo.selection__becda_job__state__failed
+msgid "Failed"
+msgstr "Başarısız"
+
+#. module: becda_odoo
+#: model:ir.model.fields.selection,name:becda_odoo.selection__becda_feedback__kind__feature
+msgid "Feature request"
+msgstr "Özellik isteği"
+
+#. module: becda_odoo
+#: model:ir.ui.menu,name:becda_odoo.menu_becda_feedback
+msgid "Feedback"
+msgstr "Geri bildirim"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_res_config_settings__becda_salt
+msgid "Hash salt"
+msgstr "Özet tuzu"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_feedback__id
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_job__id
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_warmup__id
+msgid "ID"
+msgstr "ID"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_job__item_id
+msgid "Item"
+msgstr "Kalem"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_job__job_type
+msgid "Job Type"
+msgstr "İş türü"
+
+#. module: becda_odoo
+#: model:ir.model,name:becda_odoo.model_account_move
+msgid "Journal Entry"
+msgstr "Yevmiye kaydı"
+
+#. module: becda_odoo
+#: model:ir.model,name:becda_odoo.model_account_move_line
+msgid "Journal Item"
+msgstr "Yevmiye kalemi"
+
+#. module: becda_odoo
+#: model_terms:ir.ui.view,arch_db:becda_odoo.res_config_settings_view_form_becda
+msgid "Keep the salt unchanged once you start teaching; a new salt makes old vendors unrecognisable."
+msgstr "Öğretmeye başladıktan sonra tuzu değiştirmeyin; yeni tuz eski tedarikçilerin tanınmamasına yol açar."
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_feedback__write_uid
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_job__write_uid
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_warmup__write_uid
+msgid "Last Updated by"
+msgstr "Son güncelleyen"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_feedback__write_date
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_job__write_date
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_warmup__write_date
+msgid "Last Updated on"
+msgstr "Son güncelleme tarihi"
+
+#. module: becda_odoo
+#: model:ir.model.fields.selection,name:becda_odoo.selection__becda_job__job_type__learn
+msgid "Learn"
+msgstr "Öğretme"
+
+#. module: becda_odoo
+#: model_terms:ir.ui.view,arch_db:becda_odoo.res_config_settings_view_form_becda
+msgid "Line details"
+msgstr "Satır ayrıntıları"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_job__message
+msgid "Message"
+msgstr "İleti"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_job__months
+msgid "Months"
+msgstr "Ay"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_warmup__months
+msgid "Months of history"
+msgstr "Geçmiş ay sayısı"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_job__name
+msgid "Name"
+msgstr "Ad"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_job__next_try
+msgid "Next Try"
+msgstr "Sonraki deneme"
+
+#. module: becda_odoo
+#. odoo-python
+#: code:addons/becda_odoo/models/account_move.py:0
+#, python-format
+msgid "Nothing to suggest. Check that Becda is configured and the lines have a vendor or product."
+msgstr "Önerilecek bir şey yok. Becda ayarlarının yapıldığını ve satırlarda tedarikçi ya da ürün bulunduğunu denetleyin."
+
+#. module: becda_odoo
+#. odoo-python
+#: code:addons/becda_odoo/models/res_config_settings.py:0
+#, python-format
+msgid "Only administrators can change Becda settings."
+msgstr "Becda ayarlarını yalnız yöneticiler değiştirebilir."
+
+#. module: becda_odoo
+#: model_terms:ir.ui.view,arch_db:becda_odoo.res_config_settings_view_form_becda
+msgid "Only ids and numbers are sent, never names or descriptions."
+msgstr "Yalnız kimlik ve sayılar gönderilir; ad ya da açıklama asla gönderilmez."
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_job__payload
+msgid "Payload"
+msgstr "Yük"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_res_config_settings__becda_send_product
+msgid "Product"
+msgstr "Ürün"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_res_config_settings__becda_send_category
+msgid "Product category"
+msgstr "Ürün kategorisi"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_job__progress
+msgid "Progress"
+msgstr "İlerleme"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_job__remote_job_id
+msgid "Remote Job"
+msgstr "Uzak iş"
+
+#. module: becda_odoo
+#: model:ir.model.fields.selection,name:becda_odoo.selection__becda_job__job_type__rollback
+msgid "Rollback"
+msgstr "Geri alma"
+
+#. module: becda_odoo
+#: model:ir.model.fields.selection,name:becda_odoo.selection__becda_job__state__running
+msgid "Running"
+msgstr "Çalışıyor"
+
+#. module: becda_odoo
+#: model_terms:ir.ui.view,arch_db:becda_odoo.becda_feedback_view_form
+msgid "Send"
+msgstr "Gönder"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_res_config_settings__becda_hash_vat
+msgid "Send the vendor tax number as a salted hash"
+msgstr "Tedarikçi vergi numarasını tuzlu özet olarak gönder"
+
+#. module: becda_odoo
+#. odoo-python
+#: code:addons/becda_odoo/wizard/becda_warmup.py:0
+#, python-format
+msgid "Set the Becda key and tenant in the accounting settings first."
+msgstr "Önce muhasebe ayarlarında Becda anahtarını ve kiracıyı girin."
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_job__progress_failed
+msgid "Skipped or rejected"
+msgstr "Atlanan ya da reddedilen"
+
+#. module: becda_odoo
+#: model_terms:ir.ui.view,arch_db:becda_odoo.becda_warmup_view_form
+msgid "Start warm-up"
+msgstr "Isınmayı başlat"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_job__state
+msgid "State"
+msgstr "Durum"
+
+#. module: becda_odoo
+#: model_terms:ir.ui.view,arch_db:becda_odoo.res_config_settings_view_form_becda
+msgid "Suggest on line creation"
+msgstr "Satır oluşturulunca öner"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_res_config_settings__becda_suggest_on_create
+msgid "Suggest when a bill line is created"
+msgstr "Fatura satırı oluşturulunca öner"
+
+#. module: becda_odoo
+#: model:ir.model.fields.selection,name:becda_odoo.selection__account_move_line__becda_state__hint
+msgid "Suggestion"
+msgstr "Öneri"
+
+#. module: becda_odoo
+#: model:ir.model.fields.selection,name:becda_odoo.selection__becda_feedback__kind__accuracy
+msgid "Suggestion accuracy"
+msgstr "Öneri doğruluğu"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_job__progress_done
+msgid "Taught"
+msgstr "Öğretilen"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_res_config_settings__becda_send_taxes
+msgid "Taxes"
+msgstr "Vergiler"
+
+#. module: becda_odoo
+#: model_terms:ir.ui.view,arch_db:becda_odoo.becda_warmup_view_form
+msgid "Teach Becda from your approved vendor bills. The lines are sent in groups of 1000 in the background;\n                   you can close this window and keep working. Progress is shown on the job."
+msgstr "Onaylı tedarikçi faturalarınızdan Becda'ya öğretin. Satırlar arka planda 1000'erli gruplar hâlinde gönderilir; bu pencereyi kapatıp çalışmaya devam edebilirsiniz. İlerleme iş kaydında görünür."
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_res_config_settings__becda_tenant
+msgid "Tenant ID"
+msgstr "Kiracı kimliği"
+
+#. module: becda_odoo
+#: model_terms:ir.ui.view,arch_db:becda_odoo.res_config_settings_view_form_becda
+msgid "Test connection"
+msgstr "Bağlantıyı sına"
+
+#. module: becda_odoo
+#. odoo-python
+#: code:addons/becda_odoo/wizard/becda_feedback.py:0
+#, python-format
+msgid "Thank you. Your note was sent."
+msgstr "Teşekkürler. Notunuz gönderildi."
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_res_config_settings__becda_timeout
+msgid "Timeout (seconds)"
+msgstr "Zaman aşımı (saniye)"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_job__progress_total
+msgid "Total"
+msgstr "Toplam"
+
+#. module: becda_odoo
+#: model_terms:ir.ui.view,arch_db:becda_odoo.res_config_settings_view_form_becda
+msgid "Turn the account code suggestions on or off for this company."
+msgstr "Bu şirket için hesap kodu önerilerini açın ya da kapatın."
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_feedback__kind
+msgid "Type"
+msgstr "Tür"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_res_config_settings__becda_send_uom
+msgid "Unit of measure"
+msgstr "Ölçü birimi"
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_res_config_settings__becda_send_vat
+msgid "Vendor (tax number)"
+msgstr "Tedarikçi (vergi numarası)"
+
+#. module: becda_odoo
+#: model_terms:ir.ui.view,arch_db:becda_odoo.res_config_settings_view_form_becda
+msgid "Vendor tax number"
+msgstr "Tedarikçi vergi numarası"
+
+#. module: becda_odoo
+#: model:ir.model.fields.selection,name:becda_odoo.selection__becda_job__state__pending
+msgid "Waiting"
+msgstr "Bekliyor"
+
+#. module: becda_odoo
+#: model:ir.model.fields.selection,name:becda_odoo.selection__becda_job__job_type__warmup
+#: model:ir.ui.menu,name:becda_odoo.menu_becda_warmup
+msgid "Warm-up"
+msgstr "Isınma"
+
+#. module: becda_odoo
+#: model_terms:ir.ui.view,arch_db:becda_odoo.res_config_settings_view_form_becda
+msgid "Warm-up from approved bills"
+msgstr "Onaylı faturalardan ısınma"
+
+#. module: becda_odoo
+#. odoo-python
+#: code:addons/becda_odoo/wizard/becda_warmup.py:0
+#, python-format
+msgid "Warm-up progress"
+msgstr "Isınma ilerlemesi"
+
+#. module: becda_odoo
+#: model_terms:ir.ui.view,arch_db:becda_odoo.becda_feedback_view_form
+msgid "What happened, or what would help you?"
+msgstr "Ne oldu, ya da size ne yardımcı olurdu?"
+
+#. module: becda_odoo
+#: model_terms:ir.ui.view,arch_db:becda_odoo.res_config_settings_view_form_becda
+msgid "What is sent to Becda"
+msgstr "Becda'ya neler gönderilir"
+
+#. module: becda_odoo
+#. odoo-python
+#: code:addons/becda_odoo/wizard/becda_feedback.py:0
+#, python-format
+msgid "Write a short note first."
+msgstr "Önce kısa bir not yazın."
+
+#. module: becda_odoo
+#: model:ir.model.fields,field_description:becda_odoo.field_becda_feedback__text
+msgid "Your note"
+msgstr "Notunuz"
+
+#. module: becda_odoo
+#. odoo-python
+#: code:addons/becda_odoo/wizard/becda_feedback.py:0
+#, python-format
+msgid "Your note could not be sent: %s"
+msgstr "Notunuz gönderilemedi: %s"
+
+#. module: becda_odoo
+#: model_terms:ir.ui.view,arch_db:becda_odoo.res_config_settings_view_form_becda
+msgid "Your tenant ID and API key come from your Becda portal. The key is visible to administrators only."
+msgstr "Kiracı kimliğiniz ve API anahtarınız Becda portalından gelir. Anahtarı yalnız yöneticiler görebilir."
+
+#. module: becda_odoo
+#: model_terms:ir.ui.view,arch_db:becda_odoo.res_config_settings_view_form_becda
+msgid "https://api.becda.com"
+msgstr "https://api.becda.com"

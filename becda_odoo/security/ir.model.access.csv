@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_becda_job_system,becda.job system,model_becda_job,base.group_system,1,1,1,1
+access_becda_job_accountant,becda.job accountant read,model_becda_job,account.group_account_user,1,0,0,0
+access_becda_warmup,becda.warmup,model_becda_warmup,account.group_account_manager,1,1,1,1
+access_becda_feedback,becda.feedback,model_becda_feedback,account.group_account_user,1,1,1,1

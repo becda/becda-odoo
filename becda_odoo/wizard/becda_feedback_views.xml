@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="becda_feedback_view_form" model="ir.ui.view">
+        <field name="name">becda.feedback.form</field>
+        <field name="model">becda.feedback</field>
+        <field name="arch" type="xml">
+            <form string="Becda feedback">
+                <div class="alert alert-warning" role="alert">
+                    Do not write invoice content. Tax numbers, IBAN, card numbers and e-mail addresses are masked automatically.
+                </div>
+                <group>
+                    <field name="kind"/>
+                    <field name="line_id"/>
+                    <field name="text" placeholder="What happened, or what would help you?"/>
+                </group>
+                <footer>
+                    <button name="action_send" type="object" string="Send" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_becda_feedback" model="ir.actions.act_window">
+        <field name="name">Becda feedback</field>
+        <field name="res_model">becda.feedback</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

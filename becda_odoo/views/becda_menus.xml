@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_becda_root" name="Becda" parent="account.menu_finance_configuration" sequence="90"/>
+    <menuitem id="menu_becda_warmup" name="Warm-up" parent="menu_becda_root" action="action_becda_warmup"
+              groups="account.group_account_manager" sequence="10"/>
+    <menuitem id="menu_becda_jobs" name="Background jobs" parent="menu_becda_root" action="action_becda_job"
+              groups="account.group_account_user" sequence="20"/>
+    <menuitem id="menu_becda_feedback" name="Feedback" parent="menu_becda_root" action="action_becda_feedback"
+              groups="account.group_account_user" sequence="30"/>
+</odoo>
