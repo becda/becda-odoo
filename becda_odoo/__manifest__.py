@@ -21,7 +21,7 @@ Support: support@becda.com
     "author": "Becda",
     "website": "https://becda.com",
     "support": "support@becda.com",
-    "images": ["static/description/bill_auto.png"],
+    "images": ["static/description/banner.png", "static/description/bill_auto.png"],
     "license": "LGPL-3",
     "depends": ["account"],
     "data": [
