@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="becda_mnt_suggestion_company_rule" model="ir.rule">
+        <field name="name">Becda maintenance suggestion: multi-company</field>
+        <field name="model_id" ref="model_becda_mnt_suggestion"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="becda_failure_cause_company_rule" model="ir.rule">
+        <field name="name">Becda failure cause: multi-company</field>
+        <field name="model_id" ref="model_becda_failure_cause"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+</odoo>

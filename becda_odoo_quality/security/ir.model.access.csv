@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_becda_qnc_suggestion_user,becda.qnc.suggestion user,model_becda_qnc_suggestion,base.group_user,1,0,0,0
+access_becda_qnc_warmup_manager,becda.qnc.warmup manager,model_becda_qnc_warmup,mgmtsystem.group_mgmtsystem_manager,1,1,1,1
+access_becda_job_mgmtsystem_manager,becda.job quality manager read,becda_odoo.model_becda_job,mgmtsystem.group_mgmtsystem_manager,1,0,0,0
+access_becda_qnc_warmup_system,becda.qnc.warmup system,model_becda_qnc_warmup,base.group_system,1,1,1,1

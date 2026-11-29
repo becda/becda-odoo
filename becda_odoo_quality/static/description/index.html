@@ -1,0 +1,89 @@
+<section style="font-family: Arial, Helvetica, sans-serif; color: #0E1116; background: #F6F5F1; padding: 32px 24px;">
+  <div style="max-width: 900px; margin: 0 auto;">
+
+    <img src="banner.png" alt="Code every nonconformity the way your quality team does. Becda for Odoo 17 and 18 Community." style="max-width: 100%; border-radius: 8px; margin: 0 0 28px 0;"/>
+
+    <h1 style="font-size: 32px; margin: 0 0 8px 0;">Becda: quality nonconformity suggestions</h1>
+    <p style="font-size: 18px; margin: 0 0 24px 0; color: #374151;">
+      Where did it come from, why did it happen, how bad is it, and who owns it? Becda suggests the origin, the root
+      cause, the severity and the responsible of each new nonconformity. It learns from the nonconformities your team
+      closes, and it asks a person when it is not sure. For Odoo 17 and 18 Community: no Enterprise license and no
+      Odoo Quality app needed.
+    </p>
+
+    <div style="border-left: 6px solid #059669; background: #ffffff; padding: 12px 16px; margin: 0 0 16px 0;">
+      <b>Built on the free OCA Management System.</b> The add-on extends the nonconformity of the OCA module
+      <i>Management System - Nonconformity</i> (<code>mgmtsystem_nonconformity</code>, AGPL-3), which Odoo Apps installs
+      for you with its OCA dependencies (Management System, Action, Document Page, Documents Knowledge).
+      If you also install the OCA extensions for products, equipment or work centers, Becda uses those fields too.
+    </div>
+    <div style="border-left: 6px solid #059669; background: #ffffff; padding: 12px 16px; margin: 0 0 24px 0;">
+      <b>Becda account required.</b> The add-on talks to the Becda decision service. You need a Becda account and an
+      API key. A free 14-day Sandbox is available at <a href="https://becda.com" style="color: #047857;">becda.com</a>.
+      The connection is set once in Settings &gt; Becda (module <i>Becda Vendor Bill Account Suggestions</i>, installed automatically; it also installs the Odoo Invoicing app).
+    </div>
+
+    <h2 style="font-size: 24px; margin: 32px 0 12px 0;">What it does</h2>
+    <ul style="font-size: 16px; line-height: 1.6; padding-left: 20px;">
+      <li><b>Fills empty fields when it is sure.</b> When a nonconformity is created, when it moves to Analysis, or when
+        you press <i>Ask Becda</i>, Becda fills the origin, causes, severity and responsible that are still empty. The
+        Becda tab marks them
+        <span style="background: #059669; color: #ffffff; padding: 1px 8px; border-radius: 10px; font-size: 13px;">Filled by Becda</span>.</li>
+      <li><b>Never overwrites your choice.</b> If a person already chose a value, Becda leaves it alone.</li>
+      <li><b>Asks when unsure.</b> Otherwise you see the suggestion with its confidence and a short reason
+        <span style="background: #D97706; color: #ffffff; padding: 1px 8px; border-radius: 10px; font-size: 13px;">Please check</span>.
+        Press <i>Apply</i> or choose the value yourself. On causes and origins, Apply adds the value to the ones you have.</li>
+      <li><b>Learns when a nonconformity is closed.</b> The final values are taught to Becda in the background, each
+        cause and origin on its own. A value Becda filled and nobody changed is not taught back, so Becda does not learn
+        from itself.</li>
+      <li><b>Undo.</b> Cancelling, reopening or deleting a nonconformity rolls back what was taught. A correction after
+        closing replaces the old value.</li>
+      <li><b>Warm-up wizard.</b> Teach Becda from your closed nonconformities of the last months, in the background.</li>
+      <li><b>Draft can stay open.</b> In Draft, the origin and the responsible can stay empty so that Becda can fill
+        them. They are required when the nonconformity leaves Draft.</li>
+    </ul>
+
+    <div style="margin: 24px 0;">
+      <img src="nonconformity_auto_tab.png" alt="Nonconformity with fields filled by Becda" style="max-width: 100%; border: 1px solid #d1d5db;"/>
+      <p style="font-size: 14px; color: #4b5563; margin: 6px 0 0 0;">A new nonconformity on a supplier part: Becda filled the origin, cause, severity and responsible.</p>
+    </div>
+    <div style="margin: 24px 0;">
+      <img src="nonconformity_hint.png" alt="Nonconformity with suggestions to check" style="max-width: 100%; border: 1px solid #d1d5db;"/>
+      <p style="font-size: 14px; color: #4b5563; margin: 6px 0 0 0;">A person already chose the severity and the responsible: Becda only suggests, with its confidence and reason.</p>
+    </div>
+    <div style="margin: 24px 0;">
+      <img src="settings.png" alt="Becda quality settings" style="max-width: 100%; border: 1px solid #d1d5db;"/>
+      <p style="font-size: 14px; color: #4b5563; margin: 6px 0 0 0;">Settings: choose the decisions, turn automatic filling off, and choose what is sent.</p>
+    </div>
+
+    <h2 style="font-size: 24px; margin: 32px 0 12px 0;">Privacy: what is sent</h2>
+    <ul style="font-size: 16px; line-height: 1.6; padding-left: 20px;">
+      <li>Only ids: product and product category, equipment, work center, origin and management system, when the record has them.</li>
+      <li>The partner type only (supplier, customer or internal), never the partner name.</li>
+      <li>Names, e-mails and phone numbers are never sent. The description text is off by default. If you switch it on,
+        e-mails, phone numbers and links are removed first.</li>
+    </ul>
+
+    <h2 style="font-size: 24px; margin: 32px 0 12px 0;">Safe by design</h2>
+    <ul style="font-size: 16px; line-height: 1.6; padding-left: 20px;">
+      <li>Odoo keeps working when Becda cannot be reached: saving a nonconformity is never blocked. Teaching waits in a queue and is retried.</li>
+      <li>The API key goes over https only (plain http only for localhost), and redirects are not followed.</li>
+      <li>Every teach and undo call carries an Idempotency-Key, so a retry never teaches twice.</li>
+      <li>Only administrators can change the Becda settings.</li>
+    </ul>
+
+    <h2 style="font-size: 24px; margin: 32px 0 12px 0;">Türkçe özet</h2>
+    <p style="font-size: 16px; line-height: 1.6; color: #374151;">
+      Becda, yeni uygunsuzluk kaydında kökeni, kök nedeni, önem derecesini ve sorumluyu önerir. Emin olduğunda yalnız
+      boş alanı doldurur, kişinin seçtiği değeri değiştirmez. Emin değilse güven oranı ve gerekçeyle sorar. Kayıt
+      kapanınca son değerleri öğrenir; iptal, yeniden açma ya da silmede öğrendiğini geri alır. İş ortağının adı
+      gönderilmez, yalnız türü (tedarikçi ya da müşteri). Odoo Enterprise lisansı gerekmez.
+    </p>
+
+    <p style="font-size: 14px; color: #4b5563; margin: 32px 0 0 0;">
+      Support: <a href="mailto:support@becda.com" style="color: #047857;">support@becda.com</a> ·
+      <a href="https://becda.com/gizlilik" style="color: #047857;">Privacy</a> ·
+      <a href="https://becda.com/guvenlik" style="color: #047857;">Security</a>
+    </p>
+  </div>
+</section>

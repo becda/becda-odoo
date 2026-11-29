@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="becda_mnt_warmup_view_form" model="ir.ui.view">
+        <field name="name">becda.mnt.warmup.form</field>
+        <field name="model">becda.mnt.warmup</field>
+        <field name="arch" type="xml">
+            <form string="Becda maintenance warm-up">
+                <p>Teach Becda from your done maintenance requests: team, responsible, priority and failure cause.
+                   The requests are sent in groups in the background. You can close this window and keep working.
+                   The job shows the progress. Cancelled requests are skipped.</p>
+                <group>
+                    <field name="months"/>
+                    <field name="request_count"/>
+                </group>
+                <footer>
+                    <button name="action_start" type="object" string="Start warm-up" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_becda_mnt_warmup" model="ir.actions.act_window">
+        <field name="name">Becda maintenance warm-up</field>
+        <field name="res_model">becda.mnt.warmup</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

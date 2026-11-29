@@ -1,7 +1,6 @@
 import json
 import os
 import time
-import urllib.request
 
 from odoo import fields
 from odoo.tests.common import TransactionCase
@@ -85,9 +84,9 @@ class BecdaCommon(TransactionCase):
         return move.invoice_line_ids.filtered(lambda l: l.display_type == "product")
 
     def kaydet_istekler(self):
-        """urllib.request.urlopen çağrılarını kaydeder, gerçek çağrıya devam eder."""
+        """İstemcinin bağlantı açıcısından giden çağrıları kaydeder, gerçek çağrıya devam eder."""
         kayit = []
-        asil = urllib.request.urlopen
+        asil = becda_api._ACICI.open
 
         def sar(istek, *a, **k):
             govde = json.loads(istek.data) if istek.data else None
@@ -95,7 +94,7 @@ class BecdaCommon(TransactionCase):
                           "client": istek.get_header("X-becda-client"), "timeout": k.get("timeout")})
             return asil(istek, *a, **k)
 
-        self.patch(urllib.request, "urlopen", sar)
+        self.patch(becda_api._ACICI, "open", sar)
         return kayit
 
     def isleri_bitir(self, tur=None, en_cok_sn=240):

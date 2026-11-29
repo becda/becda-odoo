@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_becda_quality" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.becda.quality</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="becda_odoo.res_config_settings_view_form_becda"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='becda_odoo']" position="inside">
+                <block title="Quality nonconformities" groups="base.group_system">
+                    <setting string="Suggest on new nonconformities" help="Ask Becda when a nonconformity is created, when its product, equipment, work center, partner or origin changes, and when it moves to Analysis. The Ask Becda button always works.">
+                        <field name="becda_qnc_suggest_on_create"/>
+                    </setting>
+                    <setting string="Fill empty fields" help="When Becda is sure, it fills a field that is still empty. It never overwrites a value a person chose. Turn this off to only show suggestions.">
+                        <field name="becda_qnc_auto_fill"/>
+                    </setting>
+                    <setting string="Decisions" help="Which fields Becda suggests.">
+                        <div><field name="becda_qnc_decide_origin"/> <label for="becda_qnc_decide_origin"/></div>
+                        <div><field name="becda_qnc_decide_cause"/> <label for="becda_qnc_decide_cause"/></div>
+                        <div><field name="becda_qnc_decide_severity"/> <label for="becda_qnc_decide_severity"/></div>
+                        <div><field name="becda_qnc_decide_user"/> <label for="becda_qnc_decide_user"/></div>
+                    </setting>
+                    <setting string="What is sent for quality" help="Always sent: product, product category, equipment, work center, origin and management system ids (when the record has them), and the partner type (supplier, customer or internal). Never sent: partner names, e-mails, phone numbers.">
+                        <div><field name="becda_qnc_send_text"/> <label for="becda_qnc_send_text"/></div>
+                        <div class="text-muted">Description text is off by default. E-mails, phone numbers and links are removed, but names written in the text cannot be removed automatically.</div>
+                        <div class="text-muted">The Becda address must start with https://. Plain http:// works only for localhost.</div>
+                        <div class="mt8">
+                            <button name="action_becda_qnc_test" type="object" string="Test quality connection" class="btn-link"/>
+                            <button name="action_becda_qnc_warmup" type="object" string="Warm-up from closed nonconformities" class="btn-link"/>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

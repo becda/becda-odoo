@@ -35,6 +35,12 @@ class SahteApi:
                 sahte.istekler.append({"method": self.command, "path": self.path, "body": govde,
                                        "client": self.headers.get("X-Becda-Client"),
                                        "auth": self.headers.get("Authorization")})
+                if sahte.mod == "yonlendir" and not self.path.startswith("/baska"):
+                    self.send_response(302)
+                    self.send_header("Location", "/baska" + self.path)
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                    return None
                 if sahte.mod == "yavas":
                     time.sleep(sahte.gecikme)
                 if sahte.mod == "500":

@@ -16,7 +16,7 @@ Suggests the account of vendor bill lines using the Becda decision service.
 Requires a Becda account and API key (free 14-day Sandbox at https://becda.com).
 Support: support@becda.com
 """,
-    "version": "17.0.1.0.0",
+    "version": "17.0.1.0.1",
     "category": "Accounting/Accounting",
     "author": "Becda",
     "website": "https://becda.com",

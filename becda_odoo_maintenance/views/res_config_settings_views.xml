@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_becda_maintenance" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.becda.maintenance</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="becda_odoo.res_config_settings_view_form_becda"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='becda_odoo']" position="inside">
+                <block title="Maintenance requests" groups="base.group_system">
+                    <setting string="Suggest on new requests" help="Ask Becda when a maintenance request is created or its equipment changes. The Ask Becda button always works.">
+                        <field name="becda_mnt_suggest_on_create"/>
+                    </setting>
+                    <setting string="Fill empty fields" help="When Becda is sure, it fills a field that is still empty. It never overwrites a value a person chose. Turn this off to only show suggestions.">
+                        <field name="becda_mnt_auto_fill"/>
+                    </setting>
+                    <setting string="Decisions" help="Which fields Becda suggests.">
+                        <div><field name="becda_mnt_decide_team"/> <label for="becda_mnt_decide_team"/></div>
+                        <div><field name="becda_mnt_decide_user"/> <label for="becda_mnt_decide_user"/></div>
+                        <div><field name="becda_mnt_decide_priority"/> <label for="becda_mnt_decide_priority"/></div>
+                        <div><field name="becda_mnt_decide_cause"/> <label for="becda_mnt_decide_cause"/></div>
+                    </setting>
+                    <setting string="What is sent for maintenance" help="Always sent: equipment, equipment category and maintenance type ids. Never sent: names, e-mails, phone numbers.">
+                        <div><field name="becda_mnt_send_location"/> <label for="becda_mnt_send_location"/></div>
+                        <div><field name="becda_mnt_send_text"/> <label for="becda_mnt_send_text"/></div>
+                        <div class="text-muted">Description text is off by default. E-mails, phone numbers and links are removed, but names written in the text cannot be removed automatically.</div>
+                        <div class="text-muted">The Becda address must start with https://. Plain http:// works only for localhost.</div>
+                        <div class="mt8">
+                            <button name="action_becda_mnt_test" type="object" string="Test maintenance connection" class="btn-link"/>
+                            <button name="action_becda_mnt_warmup" type="object" string="Warm-up from done requests" class="btn-link"/>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

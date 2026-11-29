@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_becda_failure_cause_user,becda.failure.cause user,model_becda_failure_cause,base.group_user,1,0,0,0
+access_becda_failure_cause_manager,becda.failure.cause manager,model_becda_failure_cause,maintenance.group_equipment_manager,1,1,1,1
+access_becda_mnt_suggestion_user,becda.mnt.suggestion user,model_becda_mnt_suggestion,base.group_user,1,0,0,0
+access_becda_mnt_warmup_manager,becda.mnt.warmup manager,model_becda_mnt_warmup,maintenance.group_equipment_manager,1,1,1,1
+access_becda_job_maintenance_manager,becda.job maintenance manager read,becda_odoo.model_becda_job,maintenance.group_equipment_manager,1,0,0,0

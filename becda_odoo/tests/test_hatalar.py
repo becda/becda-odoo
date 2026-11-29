@@ -1,9 +1,12 @@
 """Hata senaryoları: zaman aşımı, 5xx, erişilemez sunucu, salt okunur anahtar (403) ve yetki. Odoo her durumda normal çalışır."""
+import os
 import time
+from unittest.mock import patch
 
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import tagged
 
+from ..models.becda_api import TEST_HTTP_DEGISKENI, BecdaError
 from .common import SERIE, BecdaCommon, gercek_api
 from .sahte_api import SahteApi
 
@@ -73,6 +76,26 @@ class TestHatalar(BecdaCommon):
         self.assertEqual(move.state, "draft")
         move.button_cancel()
         self.assertEqual(move.state, "cancel")
+
+    def test_yonlendirme_izlenmez_anahtar_baska_adrese_gitmez(self):
+        s = self._sahte("yonlendir")
+        move = self.fatura(self.vendor_a, self.acc_760)
+        self.assertFalse(self.satirlar(move).filtered("becda_state"))      # öneri yok, hesap dokunulmadı
+        self.assertEqual(self.satirlar(move).account_id, self.acc_760)
+        self.assertTrue(s.istekler)
+        self.assertFalse([i for i in s.istekler if i["path"].startswith("/baska")])   # yönlendirilen adrese gidilmedi
+        with self.assertRaises(BecdaError) as hata:
+            self.api.call(self.company, "GET", "whoami")
+        self.assertEqual(hata.exception.code, "redirect")
+
+    def test_http_yalniz_bu_makinede(self):
+        self.ayarla("http://ornek.invalid", "t1", "anahtar", timeout=1)
+        ortam = {k: v for k, v in os.environ.items() if k != TEST_HTTP_DEGISKENI}   # Docker testinde http izni açık
+        with patch.dict(os.environ, ortam, clear=True), self.assertRaises(BecdaError) as hata:
+            self.api.call(self.company, "GET", "whoami")
+        self.assertEqual(hata.exception.code, "bad_url")
+        move = self.fatura(self.vendor_a, self.acc_770, post=True)      # fatura yine çalışır
+        self.assertEqual(move.state, "posted")
 
     def test_ayar_yoksa_hicbir_sey_yapilmaz(self):
         self.api.set_cfg(self.company, {"enabled": True, "api_key": "", "tenant": ""})

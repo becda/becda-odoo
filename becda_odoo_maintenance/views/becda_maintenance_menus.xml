@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_becda_mnt_job" model="ir.actions.act_window">
+        <field name="name">Becda jobs (maintenance)</field>
+        <field name="res_model">becda.job</field>
+        <field name="view_mode" eval="'tree,form' if version == '17.0' else 'list,form'"/>
+        <field name="domain">[('job_type', 'in', ('mnt_learn', 'mnt_rollback', 'mnt_warmup'))]</field>
+    </record>
+
+    <menuitem id="menu_becda_failure_cause" name="Failure Causes" parent="maintenance.menu_maintenance_configuration"
+              action="action_becda_failure_cause" groups="maintenance.group_equipment_manager" sequence="5"/>
+    <menuitem id="menu_becda_mnt_root" name="Becda" parent="maintenance.menu_maintenance_configuration"
+              groups="maintenance.group_equipment_manager" sequence="90"/>
+    <menuitem id="menu_becda_mnt_warmup" name="Warm-up" parent="menu_becda_mnt_root" action="action_becda_mnt_warmup"
+              groups="maintenance.group_equipment_manager" sequence="10"/>
+    <menuitem id="menu_becda_mnt_jobs" name="Background jobs" parent="menu_becda_mnt_root" action="action_becda_mnt_job"
+              groups="maintenance.group_equipment_manager" sequence="20"/>
+</odoo>
