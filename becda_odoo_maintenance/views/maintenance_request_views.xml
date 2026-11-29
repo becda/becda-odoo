@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The embedded list uses <tree> in Odoo 17 and <list> in Odoo 18: the arch is built at install time. -->
+    <record id="maintenance_request_view_form_becda" model="ir.ui.view">
+        <field name="name">maintenance.request.form.becda</field>
+        <field name="model">maintenance.request</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_form"/>
+        <field name="arch" eval="'''&lt;data&gt;
+            &lt;xpath expr=&quot;//header&quot; position=&quot;inside&quot;&gt;
+                &lt;button name=&quot;action_becda_suggest&quot; type=&quot;object&quot; string=&quot;Ask Becda&quot;
+                        invisible=&quot;done or archive&quot; help=&quot;Ask Becda for the team, responsible, priority and failure cause.&quot;/&gt;
+            &lt;/xpath&gt;
+            &lt;xpath expr=&quot;//div[hasclass('oe_title')]&quot; position=&quot;before&quot;&gt;
+                &lt;field name=&quot;becda_hint_count&quot; invisible=&quot;1&quot;/&gt;
+                &lt;field name=&quot;becda_auto_count&quot; invisible=&quot;1&quot;/&gt;
+                &lt;div class=&quot;alert alert-warning mb-2 py-2&quot; role=&quot;status&quot; invisible=&quot;becda_hint_count == 0 or done or archive&quot;&gt;
+                    Becda has suggestions for you to check. Open the &lt;b&gt;Becda&lt;/b&gt; tab and press Apply, or choose the value yourself.
+                &lt;/div&gt;
+                &lt;div class=&quot;alert alert-success mb-2 py-2&quot; role=&quot;status&quot; invisible=&quot;becda_auto_count == 0 or done or archive&quot;&gt;
+                    Becda filled empty fields it was sure about. You can change them: your value always wins.
+                &lt;/div&gt;
+            &lt;/xpath&gt;
+            &lt;xpath expr=&quot;//field[@name='priority']&quot; position=&quot;after&quot;&gt;
+                &lt;field name=&quot;becda_failure_cause_id&quot; options=&quot;{'no_create': True}&quot;/&gt;
+            &lt;/xpath&gt;
+            &lt;xpath expr=&quot;//notebook&quot; position=&quot;inside&quot;&gt;
+                &lt;page string=&quot;Becda&quot; name=&quot;becda&quot;&gt;
+                    &lt;field name=&quot;becda_suggestion_ids&quot; nolabel=&quot;1&quot;&gt;
+                        &lt;%(t)s create=&quot;0&quot; delete=&quot;0&quot; edit=&quot;0&quot;
+                               decoration-success=&quot;state == 'auto'&quot; decoration-warning=&quot;state == 'hint'&quot;&gt;
+                            &lt;field name=&quot;decision&quot;/&gt;
+                            &lt;field name=&quot;value_label&quot;/&gt;
+                            &lt;field name=&quot;confidence&quot; widget=&quot;percentage&quot;/&gt;
+                            &lt;field name=&quot;state&quot; widget=&quot;badge&quot; decoration-success=&quot;state == 'auto'&quot;
+                                   decoration-warning=&quot;state == 'hint'&quot; decoration-info=&quot;state in ('agree', 'applied', 'overridden')&quot;/&gt;
+                            &lt;field name=&quot;reason&quot;/&gt;
+                            &lt;field name=&quot;code&quot; optional=&quot;hide&quot;/&gt;
+                            &lt;button name=&quot;action_apply&quot; type=&quot;object&quot; string=&quot;Apply&quot; icon=&quot;fa-check&quot;
+                                    invisible=&quot;state != 'hint'&quot;/&gt;
+                        &lt;/%(t)s&gt;
+                    &lt;/field&gt;
+                    &lt;p class=&quot;text-muted small mt-2&quot;&gt;
+                        Becda fills a field only when it is empty and Becda is sure. When the request is done, your final
+                        values are taught to Becda. A value Becda filled and nobody changed is not taught back.
+                        Cancelling, reopening or deleting the request rolls back what was taught.
+                    &lt;/p&gt;
+                &lt;/page&gt;
+            &lt;/xpath&gt;
+        &lt;/data&gt;''' % {'t': 'tree' if version == '17.0' else 'list'}"/>
+    </record>
+
+    <record id="maintenance_request_view_search_becda" model="ir.ui.view">
+        <field name="name">maintenance.request.search.becda</field>
+        <field name="model">maintenance.request</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="becda_failure_cause_id"/>
+                <filter string="Becda: to check" name="becda_to_check" domain="[('becda_suggestion_ids.state', '=', 'hint')]"/>
+                <filter string="Failure cause" name="group_becda_cause" context="{'group_by': 'becda_failure_cause_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

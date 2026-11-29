@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_becda_qnc_job" model="ir.actions.act_window">
+        <field name="name">Becda jobs (quality)</field>
+        <field name="res_model">becda.job</field>
+        <field name="view_mode" eval="'tree,form' if version == '17.0' else 'list,form'"/>
+        <field name="domain">[('job_type', 'in', ('qnc_learn', 'qnc_rollback', 'qnc_warmup'))]</field>
+    </record>
+
+    <menuitem id="menu_becda_qnc_root" name="Becda" parent="mgmtsystem.menu_mgmtsystem_configuration"
+              groups="mgmtsystem.group_mgmtsystem_manager" sequence="90"/>
+    <menuitem id="menu_becda_qnc_warmup" name="Warm-up" parent="menu_becda_qnc_root" action="action_becda_qnc_warmup"
+              groups="mgmtsystem.group_mgmtsystem_manager" sequence="10"/>
+    <menuitem id="menu_becda_qnc_jobs" name="Background jobs" parent="menu_becda_qnc_root" action="action_becda_qnc_job"
+              groups="mgmtsystem.group_mgmtsystem_manager" sequence="20"/>
+</odoo>

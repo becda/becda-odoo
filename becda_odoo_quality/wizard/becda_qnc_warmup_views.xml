@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="becda_qnc_warmup_view_form" model="ir.ui.view">
+        <field name="name">becda.qnc.warmup.form</field>
+        <field name="model">becda.qnc.warmup</field>
+        <field name="arch" type="xml">
+            <form string="Becda quality warm-up">
+                <p>Teach Becda from your closed nonconformities: origin, causes, severity and responsible.
+                   The records are sent in groups in the background. You can close this window and keep working.
+                   The job shows the progress. Cancelled nonconformities are skipped.</p>
+                <group>
+                    <field name="months"/>
+                    <field name="record_count"/>
+                </group>
+                <footer>
+                    <button name="action_start" type="object" string="Start warm-up" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_becda_qnc_warmup" model="ir.actions.act_window">
+        <field name="name">Becda quality warm-up</field>
+        <field name="res_model">becda.qnc.warmup</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

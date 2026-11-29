@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Odoo 17 uses <tree>, Odoo 18 uses <list>: one file, the tag is chosen at install time. -->
+    <record id="becda_failure_cause_view_list" model="ir.ui.view">
+        <field name="name">becda.failure.cause.list</field>
+        <field name="model">becda.failure.cause</field>
+        <field name="arch" eval="'''&lt;%(t)s string=&quot;Failure causes&quot; editable=&quot;bottom&quot;&gt;&lt;field name=&quot;sequence&quot; widget=&quot;handle&quot;/&gt;&lt;field name=&quot;name&quot;/&gt;&lt;field name=&quot;code&quot;/&gt;&lt;field name=&quot;description&quot; optional=&quot;show&quot;/&gt;&lt;field name=&quot;company_id&quot; groups=&quot;base.group_multi_company&quot; optional=&quot;show&quot;/&gt;&lt;field name=&quot;active&quot; column_invisible=&quot;True&quot;/&gt;&lt;/%(t)s&gt;''' % {'t': 'tree' if version == '17.0' else 'list'}"/>
+    </record>
+
+    <record id="becda_failure_cause_view_search" model="ir.ui.view">
+        <field name="name">becda.failure.cause.search</field>
+        <field name="model">becda.failure.cause</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_becda_failure_cause" model="ir.actions.act_window">
+        <field name="name">Failure causes</field>
+        <field name="res_model">becda.failure.cause</field>
+        <field name="view_mode" eval="'tree' if version == '17.0' else 'list'"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a failure cause</p>
+            <p>Becda learns which failure cause your team picks for each equipment and suggests it on new requests.</p>
+        </field>
+    </record>
+</odoo>

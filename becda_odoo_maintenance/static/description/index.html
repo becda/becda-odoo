@@ -1,0 +1,78 @@
+<section style="font-family: Arial, Helvetica, sans-serif; color: #0E1116; background: #F6F5F1; padding: 32px 24px;">
+  <div style="max-width: 900px; margin: 0 auto;">
+
+    <img src="banner.png" alt="Route every breakdown the way your team does. Becda for Odoo 17 and 18 Maintenance." style="max-width: 100%; border-radius: 8px; margin: 0 0 28px 0;"/>
+
+    <h1 style="font-size: 32px; margin: 0 0 8px 0;">Becda: maintenance request suggestions</h1>
+    <p style="font-size: 18px; margin: 0 0 24px 0; color: #374151;">
+      Who should fix it, how urgent is it, and why did it break? Becda suggests the maintenance team, the responsible
+      technician, the priority and the failure cause of each new request. It learns from the requests your team closes,
+      and it asks a person when it is not sure. For Odoo 17 and 18 (tested on Community).
+    </p>
+
+    <div style="border-left: 6px solid #059669; background: #ffffff; padding: 12px 16px; margin: 0 0 24px 0;">
+      <b>Becda account required.</b> The add-on talks to the Becda decision service. You need a Becda account and an
+      API key. A free 14-day Sandbox is available at <a href="https://becda.com" style="color: #047857;">becda.com</a>.
+      The connection is set once in Settings &gt; Becda (module <i>Becda Vendor Bill Account Suggestions</i>, installed automatically; it also installs the Odoo Invoicing app).
+    </div>
+
+    <h2 style="font-size: 24px; margin: 32px 0 12px 0;">What it does</h2>
+    <ul style="font-size: 16px; line-height: 1.6; padding-left: 20px;">
+      <li><b>Fills empty fields when it is sure.</b> When a request is created, or when you press <i>Ask Becda</i>,
+        Becda fills the team, responsible, priority and failure cause that are still empty. The Becda tab marks them
+        <span style="background: #059669; color: #ffffff; padding: 1px 8px; border-radius: 10px; font-size: 13px;">Filled by Becda</span>.</li>
+      <li><b>Never overwrites your choice.</b> If a person already chose a value, Becda leaves it alone.</li>
+      <li><b>Asks when unsure.</b> Otherwise you see the suggestion with its confidence and a short reason
+        <span style="background: #D97706; color: #ffffff; padding: 1px 8px; border-radius: 10px; font-size: 13px;">Please check</span>.
+        Press <i>Apply</i> or choose the value yourself.</li>
+      <li><b>Learns when a request is done.</b> The final values are taught to Becda in the background. A value Becda
+        filled and nobody changed is not taught back, so Becda does not learn from itself.</li>
+      <li><b>Undo.</b> Cancelling, reopening or deleting a request rolls back what was taught. A correction after closing
+        replaces the old value.</li>
+      <li><b>Failure causes.</b> Odoo Community has no failure cause field. The add-on adds one, with a short starter list you can edit.</li>
+      <li><b>Warm-up wizard.</b> Teach Becda from your done requests of the last months, in the background.</li>
+    </ul>
+
+    <div style="margin: 24px 0;">
+      <img src="request_auto.png" alt="Maintenance request with fields filled by Becda" style="max-width: 100%; border: 1px solid #d1d5db;"/>
+      <p style="font-size: 14px; color: #4b5563; margin: 6px 0 0 0;">A new request on a known pump: Becda filled the team, responsible, priority and failure cause.</p>
+    </div>
+    <div style="margin: 24px 0;">
+      <img src="request_hint.png" alt="Maintenance request with suggestions to check" style="max-width: 100%; border: 1px solid #d1d5db;"/>
+      <p style="font-size: 14px; color: #4b5563; margin: 6px 0 0 0;">A person already chose the team and the priority: Becda only suggests, with its confidence and reason.</p>
+    </div>
+    <div style="margin: 24px 0;">
+      <img src="settings.png" alt="Becda maintenance settings" style="max-width: 100%; border: 1px solid #d1d5db;"/>
+      <p style="font-size: 14px; color: #4b5563; margin: 6px 0 0 0;">Settings: choose the decisions, turn automatic filling off, and choose what is sent.</p>
+    </div>
+
+    <h2 style="font-size: 24px; margin: 32px 0 12px 0;">Privacy: what is sent</h2>
+    <ul style="font-size: 16px; line-height: 1.6; padding-left: 20px;">
+      <li>Only ids: equipment, equipment category, maintenance type (corrective or preventive), and the work center if your database has one.</li>
+      <li>The equipment location is sent as a salted hash, never as text. You can switch it off.</li>
+      <li>Names, e-mails and phone numbers are never sent. The description text is off by default. If you switch it on,
+        e-mails, phone numbers and links are removed first.</li>
+    </ul>
+
+    <h2 style="font-size: 24px; margin: 32px 0 12px 0;">Safe by design</h2>
+    <ul style="font-size: 16px; line-height: 1.6; padding-left: 20px;">
+      <li>Odoo keeps working when Becda cannot be reached: saving a request is never blocked. Teaching waits in a queue and is retried.</li>
+      <li>The API key goes over https only (plain http only for localhost), and redirects are not followed.</li>
+      <li>Every teach and undo call carries an Idempotency-Key, so a retry never teaches twice.</li>
+      <li>Only administrators can change the Becda settings.</li>
+    </ul>
+
+    <h2 style="font-size: 24px; margin: 32px 0 12px 0;">Türkçe özet</h2>
+    <p style="font-size: 16px; line-height: 1.6; color: #374151;">
+      Becda, yeni bakım talebinde ekibi, sorumluyu, önceliği ve arıza nedenini önerir. Emin olduğunda yalnız boş alanı
+      doldurur, kişinin seçtiği değeri değiştirmez. Emin değilse güven oranı ve gerekçeyle sorar. Talep bitince son
+      değerleri öğrenir; iptal, yeniden açma ya da silmede öğrendiğini geri alır. Ad, e-posta ve telefon gönderilmez.
+    </p>
+
+    <p style="font-size: 14px; color: #4b5563; margin: 32px 0 0 0;">
+      Support: <a href="mailto:support@becda.com" style="color: #047857;">support@becda.com</a> ·
+      <a href="https://becda.com/gizlilik" style="color: #047857;">Privacy</a> ·
+      <a href="https://becda.com/guvenlik" style="color: #047857;">Security</a>
+    </p>
+  </div>
+</section>
